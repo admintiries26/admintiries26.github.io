@@ -2,168 +2,424 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Privada Tiries · Cuentas claras</title>
 <meta name="description" content="Cuentas transparentes de la Privada Tiries, Real de Toledo, Pachuca.">
+<meta name="theme-color" content="#0b1b33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#f6f7f9; --card:#fff; --ink:#1b2430; --muted:#5f6b7a; --line:#e3e7ec;
-    --brand:#1f4e79; --brand-soft:#e8eff6; --ok:#2e7d4f; --warn:#b4531a; --warn-soft:#fdf1e8;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-  header{background:var(--brand);color:#fff;padding:28px 20px 56px}
-  header .wrap{max-width:760px;margin:0 auto}
-  header small{opacity:.8;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
-  header h1{margin:4px 0 2px;font-size:28px}
-  header p{margin:0;opacity:.85;font-size:15px}
-  main{max-width:760px;margin:-36px auto 40px;padding:0 16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
-  .saldo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
-  .saldo .label{color:var(--muted);font-size:14px}
-  .saldo .big{font-size:40px;font-weight:700;letter-spacing:-.02em}
-  .saldo .date{color:var(--muted);font-size:13px}
-  h2{font-size:18px;margin:0 0 12px}
-  .note{color:var(--muted);font-size:13px;margin:10px 0 0}
-  .alert{background:var(--warn-soft);border-color:#f3d3bd}
-  .alert h2{color:var(--warn)}
-  .alert p{margin:0}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-  th:first-child,td:first-child{text-align:left;white-space:normal}
-  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
-  tr.total td{font-weight:700;border-top:2px solid var(--ink);border-bottom:none}
-  .bars{display:grid;gap:10px}
-  .bar{display:grid;grid-template-columns:52px 1fr 76px;align-items:center;gap:10px;font-size:14px}
-  .track{background:var(--brand-soft);border-radius:6px;height:22px;overflow:hidden}
-  .fill{background:var(--brand);height:100%;border-radius:6px}
-  .bar .v{text-align:right;font-variant-numeric:tabular-nums}
-  .tabs{display:flex;gap:6px;margin-bottom:12px}
-  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
-  .tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
-  .cuotas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-  .cuota{background:var(--brand-soft);border-radius:10px;padding:14px}
-  .cuota b{display:block;font-size:22px}
-  .cuota span{color:var(--muted);font-size:13px}
-  footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 30px}
-  td,.big,.cuota b{font-variant-numeric:tabular-nums}
+:root{
+  --navy:#0b1b33; --navy2:#13294b; --ink:#0f172a; --muted:#64748b; --line:#e7ebf1;
+  --bg:#f3f5f9; --card:#ffffff;
+  --in:#10b981; --in-soft:#d1fae5; --out:#f43f5e; --out-soft:#ffe4e9;
+  --amber:#f59e0b; --amber-soft:#fef3c7; --blue:#3b82f6;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:22px 20px 110px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
+.hero::before{width:340px;height:340px;background:#1d4ed8;top:-120px;right:-80px;animation:float 12s ease-in-out infinite}
+.hero::after{width:280px;height:280px;background:#059669;bottom:-140px;left:-90px;animation:float 14s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(20px,25px)}}
+.wrap{max-width:980px;margin:0 auto;position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#60a5fa,#34d399);display:grid;place-items:center;color:var(--navy);font-weight:800}
+.brand small{display:block;font-weight:500;opacity:.65;font-size:12px;letter-spacing:0}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+.live.off .dot{background:var(--amber);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero-body{position:relative;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-top:38px}
+.eyebrow{font-size:13px;font-weight:600;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+.saldo{font-size:clamp(48px,13vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:8px 0 10px}
+.saldo span{font-size:.45em;opacity:.6;font-weight:700;margin-left:4px}
+.sub{opacity:.75;font-size:14px}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring b{font-size:30px;font-weight:800;display:block;line-height:1}
+.ring small{font-size:11px;opacity:.75;display:block;margin-top:4px;line-height:1.2}
+
+/* LAYOUT */
+main{max-width:980px;margin:-78px auto 0;padding:0 16px 40px;position:relative;z-index:2}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:0 10px 30px -18px rgba(15,23,42,.35)}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+.kpi .v{font-size:22px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+.chip{width:8px;height:8px;border-radius:3px;display:inline-block}
+.card{background:var(--card);border-radius:var(--r);padding:20px;margin-bottom:16px;box-shadow:0 10px 30px -22px rgba(15,23,42,.3)}
+.card h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.card .hint{color:var(--muted);font-size:13px;margin-top:3px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.grid2 .card{margin-bottom:0}
+
+/* ALERT */
+.alert{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a;border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+.alert .ic{width:38px;height:38px;flex:none;border-radius:12px;background:var(--amber);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.alert .at{display:block;margin-bottom:2px;font-weight:800}
+.alert p{font-size:14px;color:#78350f;line-height:1.45}
+
+/* CHART */
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);font-weight:600}
+.legend span{display:flex;align-items:center;gap:6px}
+#chart{width:100%;height:auto;max-height:330px;display:block}
+#chart text{font-family:inherit}
+.bar{transition:opacity .2s}
+.tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;font-size:12px;padding:8px 10px;border-radius:10px;opacity:0;transform:translateY(4px);transition:.15s;z-index:9;line-height:1.5}
+.tip.on{opacity:1;transform:none}
+
+/* CATEGORIES */
+.seg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -2px rgba(15,23,42,.2)}
+.stack{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--bg);margin:4px 0 16px}
+.stack div{height:100%;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.cats{display:grid;gap:12px}
+.cat{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.cat .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px}
+.cat .n{font-weight:700;font-size:14px}
+.cat .p{font-size:12px;color:var(--muted)}
+.cat .m{font-weight:800;font-size:15px}
+
+/* MOVES */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--muted);padding:7px 13px;border-radius:999px;cursor:pointer}
+.pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.search{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:11px 14px;font:inherit;font-size:14px;margin:12px 0 6px;outline:none}
+.search:focus{border-color:var(--blue);background:#fff}
+.moves{list-style:none;padding:0}
+.move{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.move:last-child{border-bottom:0}
+.badge{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:16px}
+.badge.in{background:var(--in-soft);color:#047857}
+.badge.out{background:var(--out-soft);color:#be123c}
+.badge.s{background:#e0e7ff;color:#3730a3}
+.move .t{font-weight:700;font-size:14px;line-height:1.3}
+.move .d{font-size:12px;color:var(--muted);margin-top:2px}
+.move .a{font-weight:800;font-size:15px;white-space:nowrap}
+.a.in{color:#059669}.a.out{color:var(--ink)}
+.more{display:block;width:100%;margin-top:10px;border:1px dashed var(--line);background:transparent;padding:11px;border-radius:14px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+
+/* CUOTAS */
+.fees{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.fees .fee.a{grid-column:span 2}
+.fee{border-radius:16px;padding:16px;position:relative;overflow:hidden}
+.fee b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.fee span{font-size:13px;font-weight:600;opacity:.8}
+.fee.a{background:linear-gradient(135deg,#0b1b33,#1e3a8a);color:#fff}
+.fee.b{background:#eef2ff;color:#1e1b4b}
+.fee.c{background:#ecfdf5;color:#064e3b}
+.fee .tag{position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;background:#34d399;color:#064e3b;padding:3px 7px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 40px;line-height:1.6}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:760px){
+  .grid2{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis .kpi:last-child{grid-column:span 2}
+  .hero-body{grid-template-columns:1fr}
+  .ring{width:112px;height:112px;position:absolute;right:0;top:-6px}
+  .ring svg{width:112px;height:112px}
+  .ring b{font-size:24px}
+  .ring small{font-size:9.5px}
+  .fees{grid-template-columns:1fr 1fr}
+  .fees .fee.a{grid-column:span 2}
+}
+.static .reveal{opacity:1;transform:none}
+.static *{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
+
+<header class="hero">
   <div class="wrap">
-    <small>Administración</small>
-    <h1>Privada Tiries</h1>
-    <p>Real de Toledo, Pachuca · Cuentas claras para todos los vecinos</p>
+    <div class="top">
+      <div class="brand"><div class="logo">T</div><div>Privada Tiries<small>Real de Toledo · Pachuca</small></div></div>
+      <div class="live" id="live"><span class="dot"></span><span id="liveTxt">Cargando…</span></div>
+    </div>
+    <div class="hero-body">
+      <div>
+        <div class="eyebrow">Saldo en caja</div>
+        <div class="saldo num"><span style="margin:0 2px 0 0;opacity:.6">$</span><span id="saldo" style="font-size:1em;opacity:1;margin:0">0</span></div>
+        <div class="sub" id="subtxt">Cuentas claras para todos los vecinos</div>
+      </div>
+      <div class="ring" id="ring">
+        <svg width="132" height="132" viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="56" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/>
+          <circle id="ringArc" cx="66" cy="66" r="56" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="351.86" stroke-dashoffset="351.86" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>
+        </svg>
+        <div class="c"><div><b class="num" id="meses">–</b><small>meses de<br>gasto cubiertos</small></div></div>
+      </div>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="card saldo">
-    <div>
-      <div class="label">Saldo en caja</div>
-      <div class="big" id="saldo">$4,791</div>
+  <section class="kpis reveal">
+    <div class="kpi"><div class="l"><i class="chip" style="background:var(--in)"></i>Entró desde 2023</div><div class="v num" id="kIn">–</div></div>
+    <div class="kpi"><div class="l"><i class="chip" style="background:var(--out)"></i>Salió desde 2023</div><div class="v num" id="kOut">–</div></div>
+    <div class="kpi"><div class="l"><i class="chip" style="background:var(--amber)"></i>Gasto promedio al mes</div><div class="v num" id="kAvg">–</div></div>
+  </section>
+
+  <section class="alert reveal" id="alert" hidden>
+    <div class="ic">!</div>
+    <div><span class="at" id="alertT"></span><p id="alertP"></p></div>
+  </section>
+
+  <section class="card reveal">
+    <div class="head">
+      <div><h2>Año por año</h2><div class="hint">Lo que entró, lo que salió y cómo quedó la caja</div></div>
+      <div class="legend"><span><i class="chip" style="background:var(--in)"></i>Ingresos</span><span><i class="chip" style="background:var(--out)"></i>Egresos</span><span><i class="chip" style="background:var(--navy);border-radius:50%"></i>Saldo</span></div>
     </div>
-    <div class="date">Corte al 19 de diciembre de 2026</div>
+    <svg id="chart" viewBox="0 0 640 280" role="img" aria-label="Ingresos, egresos y saldo por año"></svg>
   </section>
 
-  <section class="card alert">
-    <h2>En 2025 y 2026 no entraron cuotas</h2>
-    <p>Desde 2025 la privada solo ha tenido gastos. Al ritmo de gasto de 2026 (unos $600 al mes), el saldo alcanza para cerca de <b>8 meses</b>.</p>
-  </section>
+  <div class="grid2">
+    <section class="card reveal">
+      <div class="head">
+        <div><h2>¿En qué se gastó?</h2><div class="hint" id="catHint"></div></div>
+        <div class="seg" id="catYears"></div>
+      </div>
+      <div class="stack" id="stack"></div>
+      <div class="cats" id="cats"></div>
+    </section>
 
-  <section class="card">
-    <h2>Resumen por año</h2>
-    <table>
-      <thead><tr><th>Año</th><th>Ingresos</th><th>Egresos</th><th>Saldo</th></tr></thead>
-      <tbody id="anual"></tbody>
-    </table>
-    <p class="note">Saldo inicial heredado de 2022: $5,729. Los ingresos de 2023 incluyen $9,000 de aportación extra para la reparación del portón.</p>
-  </section>
+    <section class="card reveal">
+      <div class="head"><div><h2>Cuotas</h2><div class="hint">Lo que aporta cada casa</div></div></div>
+      <div class="fees">
+        <div class="fee a"><span class="tag">Recomendada</span><b class="num">$1,000</b><span>al año, en un solo pago</span></div>
+        <div class="fee b"><b class="num">$100</b><span>al mes</span></div>
+        <div class="fee c"><b class="num">$250</b><span>control del portón</span></div>
+      </div>
+      <p class="hint" style="margin-top:14px">Para pagar o pedir tu recibo, escríbele a la administración.</p>
+    </section>
+  </div>
 
-  <section class="card">
-    <h2>Saldo al cierre de cada año</h2>
-    <div class="bars" id="bars"></div>
-  </section>
-
-  <section class="card">
-    <h2>¿En qué se gastó?</h2>
-    <div class="tabs" id="tabs"></div>
-    <table>
-      <thead><tr><th>Concepto</th><th>Monto</th></tr></thead>
-      <tbody id="gastos"></tbody>
-    </table>
-  </section>
-
-  <section class="card">
-    <h2>Cuotas</h2>
-    <div class="cuotas">
-      <div class="cuota"><b>$1,000</b><span>al año</span></div>
-      <div class="cuota"><b>$100</b><span>al mes</span></div>
-      <div class="cuota"><b>$250</b><span>control del portón</span></div>
+  <section class="card reveal" style="margin-top:16px">
+    <div class="head">
+      <div><h2>Movimientos</h2><div class="hint">Cada peso que entra y sale, del más reciente al más antiguo</div></div>
+      <div class="filters" id="filters">
+        <button class="pill on" data-f="all">Todos</button>
+        <button class="pill" data-f="Ingreso">Ingresos</button>
+        <button class="pill" data-f="Egreso">Egresos</button>
+      </div>
     </div>
-    <p class="note">Para pagar o pedir un recibo, contacta a la administración.</p>
+    <input class="search" id="q" type="search" placeholder="Buscar: luz, limpieza, portón…">
+    <ul class="moves" id="moves"></ul>
+    <button class="more" id="more">Ver más</button>
   </section>
 </main>
 
-<footer>Privada Tiries · Administración · Actualizado el 19 de diciembre de 2026</footer>
+<footer>
+  Privada Tiries · Administración<br>
+  <span id="foot"></span>
+</footer>
+<div class="tip" id="tip"></div>
 
 <script>
-const fmt = n => "$" + n.toLocaleString("en-US");
+const SHEET_ID = "1Ik43CwS-yrdiC1VdBsT4nbKIAZLWkRcx9YR0Jo92_0s";
+const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=Publico`;
+const FALLBACK = [["2023-01-01",2023,"Saldo inicial","Saldo 2022 entregado por Lore",5729],["2023-01-07",2023,"Ingreso","Cuota enero",100],["2023-01-07",2023,"Ingreso","Cuota anual",1000],["2023-01-07",2023,"Ingreso","Cuota anual",1000],["2023-01-07",2023,"Ingreso","Cuota anual",1000],["2023-02-06",2023,"Ingreso","Cuota febrero",100],["2023-02-08",2023,"Ingreso","Cuota (transferencia)",2500],["2023-02-07",2023,"Ingreso","Venta de control",250],["2023-02-09",2023,"Ingreso","Cuota anual",1000],["2023-02-09",2023,"Ingreso","Cuota anual",1000],["2023-02-11",2023,"Ingreso","Cuota",500],["2023-02-20",2023,"Ingreso","Cuota anual",1000],["2023-02-20",2023,"Ingreso","Venta de control",250],["2023-06-03",2023,"Ingreso","Cuota anual",1000],["2023-07-01",2023,"Ingreso","Cuota",100],["2023-07-01",2023,"Ingreso","Cuota mayo-junio",200],["2023-07-24",2023,"Ingreso","Cuota julio-agosto",200],["2023-08-02",2023,"Ingreso","Cuota",100],["",2023,"Egreso","Luz dic-mar",57],["2023-02-06",2023,"Egreso","Reparación de 3 interfones y compra de 2 controles",2000],["",2023,"Egreso","Limpieza privada y contenedores",500],["2023-04-17",2023,"Egreso","Compra de 3 tambos de basura",1050],["2023-04-18",2023,"Egreso","Limpieza privada y contenedores",600],["",2023,"Egreso","Pinol, jabón, escoba y recogedor",120],["2023-07-26",2023,"Egreso","Reparación portón",1400],["2023-07-26",2023,"Egreso","Material pintura portón",1500],["2023-07-27",2023,"Egreso","Mano de obra pintura portón",1400],["",2023,"Egreso","Limpieza",500],["2023-08-14",2023,"Egreso","Compra de 2 tambos",700],["",2023,"Egreso","Luz mar-may",58],["",2023,"Egreso","Luz may-jul",59],["",2023,"Egreso","Sello de la administración",249],["",2023,"Egreso","Stickers de números",290],["",2023,"Ingreso","Cuota sep-dic",500],["",2023,"Ingreso","Cuota anual",1000],["",2023,"Ingreso","Cuotas 2022-2023",2000],["",2023,"Ingreso","Cuota",1000],["",2023,"Ingreso","Cuota anual",1000],["",2023,"Ingreso","Pago total 2023",500],["",2023,"Ingreso","Cuotas 2022-2023",2000],["",2023,"Ingreso","Control (entregado 13 oct 2023)",250],["",2023,"Ingreso","A cuenta de 2022",750],["",2023,"Ingreso","Cuota sep-oct",200],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón (segunda anotación)",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","2 controles (anotado en la lista de aportación)",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Aportación extra portón",500],["",2023,"Ingreso","Cuota anual",1000],["2023-12-13",2023,"Ingreso","Cuota nov-dic",200],["2023-09-01",2023,"Egreso","Limpieza general",600],["2023-09-03",2023,"Egreso","Anticipo portón nuevo",11000],["2023-09-05",2023,"Egreso","Finiquito portón nuevo",4700],["2023-10-13",2023,"Egreso","Compra de 4 controles",1000],["",2023,"Egreso","Limpieza general (octubre)",600],["2024-01-15",2024,"Ingreso","Cuota anual",1000],["",2024,"Ingreso","Cuota anual",1000],["2024-01-17",2024,"Ingreso","Cuota anual",1000],["2024-02-06",2024,"Ingreso","Cuota febrero",100],["",2024,"Ingreso","Cuota ene-feb",200],["2024-01-19",2024,"Ingreso","Cuota 2023",1000],["",2024,"Ingreso","Cuota anual",1000],["",2024,"Ingreso","Cuota anual",1000],["2024-01-12",2024,"Egreso","Limpieza",500],["",2024,"Egreso","Reparación interfón",800],["2024-03-18",2024,"Egreso","Limpieza privada y contenedores",600],["",2024,"Egreso","Propina CFE",100],["",2024,"Egreso","Luz jul-ago 2023",61],["",2024,"Egreso","Luz ago-nov 2023",61],["",2024,"Egreso","Luz ene-feb 2024",63],["2024-05-27",2024,"Ingreso","Cuota anual",1000],["",2024,"Ingreso","Cuota mar-may",300],["",2024,"Ingreso","Cuota jun-ago",400],["",2024,"Ingreso","Pago por transferencia (incluye control)",2500],["",2024,"Ingreso","Pago por transferencia (incluye control)",4750],["",2024,"Egreso","Reparación reja superior",1800],["",2024,"Egreso","Reparación reja inferior",800],["",2024,"Egreso","Luz may-jun",63],["",2024,"Egreso","Luz jun-ago",63],["",2024,"Egreso","Luz octubre",63],["",2024,"Egreso","Luz diciembre",63],["",2024,"Egreso","Limpieza privada y contenedores (noviembre)",600],["",2024,"Egreso","Pintura reja negra",1200],["",2024,"Egreso","Stickers de números",250],["",2025,"Egreso","Luz febrero",65],["",2025,"Egreso","Luz abril",65],["",2025,"Egreso","Luz junio",65],["",2025,"Egreso","Luz agosto",65],["",2025,"Egreso","Luz octubre",65],["",2025,"Egreso","Luz diciembre",65],["",2025,"Egreso","Limpieza enero",600],["",2025,"Egreso","Limpieza abril",600],["",2025,"Egreso","Mantenimiento reja (mecanismo), mayo",1200],["",2025,"Egreso","Limpieza agosto",600],["",2025,"Egreso","Limpieza diciembre",600],["",2025,"Egreso","Artículos de limpieza",200],["",2026,"Egreso","Luz febrero",69],["",2026,"Egreso","Luz abril",69],["",2026,"Egreso","Luz junio",69],["",2026,"Egreso","Luz agosto",69],["",2026,"Egreso","Reparación reja izquierda",1200],["",2026,"Egreso","Reparación reja derecha",900],["",2026,"Egreso","Limpieza febrero",600],["",2026,"Egreso","Limpieza marzo",600],["",2026,"Egreso","Afilado",47],["",2026,"Egreso","Mantenimiento de módulos",550],["",2026,"Egreso","Mano de obra pintura entrada",1200],["",2026,"Egreso","Comex, galón de pintura",827],["",2026,"Egreso","Comex, brocha y rodillo",100],["",2026,"Egreso","Limpieza privada y contenedores",700],["",2026,"Egreso","Truper",90],["",2026,"Egreso","Luz sep-oct",69],["",2026,"Egreso","Luz noviembre",69]];
+const FALLBACK_DATE = "19 de diciembre de 2026";
 
-const anual = [
-  {año:"2023", ing:30700, egr:28383, saldo:8046},
-  {año:"2024", ing:15250, egr:7087,  saldo:16209},
-  {año:"2025", ing:0,     egr:4190,  saldo:12019},
-  {año:"2026", ing:0,     egr:7228,  saldo:4791}
-];
+const $ = id => document.getElementById(id);
+const STATIC = location.search.includes("static");
+if(STATIC) document.documentElement.classList.add("static");
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 
-const gastos = {
-  "2026": [
-    ["Pintura de la entrada (mano de obra y material)", 2127],
-    ["Reparación de rejas", 2100],
-    ["Limpieza de privada y contenedores", 1900],
-    ["Mantenimiento de módulos", 550],
-    ["Luz", 414],
-    ["Herramienta y afilado", 137]
-  ],
-  "2025": [
-    ["Limpieza y artículos de limpieza", 2600],
-    ["Mantenimiento de reja", 1200],
-    ["Luz", 390]
-  ]
+function parseCSV(text){
+  const rows=[]; let row=[], cell="", q=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=ch; }
+    else if(ch==='"') q=true;
+    else if(ch===','){ row.push(cell); cell=""; }
+    else if(ch==='\n'){ row.push(cell); rows.push(row); row=[]; cell=""; }
+    else if(ch!=='\r') cell+=ch;
+  }
+  if(cell||row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+function toNum(s){ return Number(String(s).replace(/[^0-9.\-]/g,"")); }
+
+async function load(){
+  try{
+    const res = await fetch(CSV_URL,{cache:"no-store"});
+    if(!res.ok) throw 0;
+    const rows = parseCSV(await res.text()).slice(1)
+      .map(r=>[r[0]||"", toNum(r[1]), (r[2]||"").trim(), r[3]||"", toNum(r[4])])
+      .filter(r=>r[1]>2000 && r[4]>0 && r[2]);
+    if(rows.length < 5) throw 0;
+    return {data:rows, live:true};
+  }catch(e){
+    return {data:FALLBACK, live:false};
+  }
+}
+
+function category(c){
+  c=c.toLowerCase();
+  if(/pintura|comex|brocha/.test(c)) return "Pintura";
+  if(/luz|cfe/.test(c)) return "Luz";
+  if(/limpieza|pinol|tambo|escoba|art[ií]culos/.test(c)) return "Limpieza";
+  if(/port[oó]n|reja|m[oó]dulo|control|interf/.test(c)) return "Portón, rejas y accesos";
+  return "Otros";
+}
+const CATS = {
+  "Portón, rejas y accesos":{c:"#3b82f6",bg:"#dbeafe",i:"🚪"},
+  "Limpieza":{c:"#10b981",bg:"#d1fae5",i:"🧹"},
+  "Pintura":{c:"#a855f7",bg:"#f3e8ff",i:"🎨"},
+  "Luz":{c:"#f59e0b",bg:"#fef3c7",i:"💡"},
+  "Otros":{c:"#94a3b8",bg:"#f1f5f9",i:"📦"}
 };
 
-const tb = document.getElementById("anual");
-let ti = 0, te = 0;
-anual.forEach(r => {
-  ti += r.ing; te += r.egr;
-  tb.insertAdjacentHTML("beforeend",
-    `<tr><td>${r.año}</td><td>${fmt(r.ing)}</td><td>${fmt(r.egr)}</td><td>${fmt(r.saldo)}</td></tr>`);
-});
-tb.insertAdjacentHTML("beforeend",
-  `<tr class="total"><td>Total</td><td>${fmt(ti)}</td><td>${fmt(te)}</td><td></td></tr>`);
-
-const max = Math.max(...anual.map(r => r.saldo));
-document.getElementById("bars").innerHTML = anual.map(r =>
-  `<div class="bar"><span>${r.año}</span><div class="track"><div class="fill" style="width:${(r.saldo/max*100).toFixed(1)}%"></div></div><span class="v">${fmt(r.saldo)}</span></div>`
-).join("");
-
-const tabs = document.getElementById("tabs");
-const gb = document.getElementById("gastos");
-function show(y){
-  [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.y === y));
-  const rows = gastos[y];
-  const total = rows.reduce((s, r) => s + r[1], 0);
-  gb.innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${fmt(r[1])}</td></tr>`).join("") +
-    `<tr class="total"><td>Total ${y}</td><td>${fmt(total)}</td></tr>`;
+function countUp(el,to,ms=1400){
+  if(STATIC){ el.textContent=Math.round(to).toLocaleString("en-US"); return; }
+  const t0=performance.now();
+  const step=t=>{ const p=Math.min(1,(t-t0)/ms), e=1-Math.pow(1-p,4);
+    el.textContent=Math.round(to*e).toLocaleString("en-US"); if(p<1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
-Object.keys(gastos).forEach(y => {
-  const b = document.createElement("button");
-  b.textContent = y; b.dataset.y = y; b.onclick = () => show(y);
-  tabs.appendChild(b);
-});
-show("2026");
+
+function render({data,live}){
+  // live badge
+  $("live").classList.toggle("off",!live);
+  $("liveTxt").textContent = live ? "En vivo" : "Corte 19 dic";
+  $("foot").textContent = live ? "Los números se leen en vivo del registro de la administración." : "Datos al " + FALLBACK_DATE + ".";
+
+  // totals
+  let saldo=0, tin=0, tout=0, start=0;
+  const years={};
+  data.forEach(([f,y,t,c,m])=>{
+    years[y] ??= {in:0,out:0};
+    if(t==="Egreso"){ saldo-=m; tout+=m; years[y].out+=m; }
+    else if(t==="Ingreso"){ saldo+=m; tin+=m; years[y].in+=m; }
+    else { saldo+=m; start+=m; }
+  });
+  const ys = Object.keys(years).map(Number).sort();
+  let run=start; ys.forEach(y=>{ run+=years[y].in-years[y].out; years[y].saldo=run; });
+  const lastY = ys[ys.length-1];
+  const now = new Date();
+  const monthsElapsed = lastY===now.getFullYear() ? now.getMonth()+1 : 12;
+  const avg = years[lastY].out / monthsElapsed;
+  const meses = avg>0 ? saldo/avg : 0;
+
+  countUp($("saldo"), saldo);
+  $("kIn").textContent = money(tin);
+  $("kOut").textContent = money(tout);
+  $("kAvg").textContent = money(avg);
+  $("meses").textContent = meses.toFixed(meses<10?1:0).replace(".0","");
+  const frac = Math.min(1, meses/12);
+  setTimeout(()=>$("ringArc").style.strokeDashoffset = 351.86*(1-frac), 200);
+
+  // alert: years with no income
+  const noIn = ys.filter(y=>years[y].in===0);
+  if(noIn.length){
+    $("alert").hidden=false;
+    $("alertT").textContent = noIn.length===1 ? `En ${noIn[0]} no entraron cuotas` : `En ${noIn.join(" y ")} no entraron cuotas`;
+    $("alertP").innerHTML = `La privada solo ha tenido gastos. Con unos <b>${money(avg)}</b> de gasto al mes, el saldo alcanza para cerca de <b>${Math.round(meses)} meses</b>. Ponerse al corriente es lo que mantiene el portón, la luz y la limpieza.`;
+  }
+
+  drawChart(ys, years);
+  drawCats(data, ys);
+  drawMoves(data);
+}
+
+function drawChart(ys, years){
+  const svg=$("chart"), narrow=svg.clientWidth<520, W=narrow?360:640, H=narrow?250:280, pl=narrow?34:48, pr=8, pt=22, pb=30;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const max = Math.max(...ys.flatMap(y=>[years[y].in,years[y].out,years[y].saldo]))*1.1;
+  const sx = (W-pl-pr)/ys.length, bw=Math.min(34,sx/4);
+  const Y = v => pt + (H-pt-pb)*(1-v/max);
+  let s="";
+  const ticks=4;
+  for(let i=0;i<=ticks;i++){ const v=max/ticks*i, y=Y(v);
+    s+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#eef1f6"/>`;
+    s+=`<text x="${pl-8}" y="${y+4}" font-size="11" fill="#94a3b8" text-anchor="end">${v>=1000?Math.round(v/1000)+"k":Math.round(v)}</text>`; }
+  const pts=[]; const A=(attr,to,beg)=>STATIC?"":`<animate attributeName="${attr}" to="${to}" dur=".9s" begin="${beg}s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/>`;
+  ys.forEach((y,i)=>{
+    const cx = pl + sx*i + sx/2, d=years[y];
+    const h1=(H-pb)-Y(d.in), h2=(H-pb)-Y(d.out);
+    s+=`<rect class="bar" data-y="${y}" x="${cx-bw-3}" y="${STATIC?Y(d.in):H-pb}" width="${bw}" height="${STATIC?h1:0}" rx="6" fill="#10b981">${A("height",h1,.1+i*.1)}${A("y",Y(d.in),.1+i*.1)}</rect>`;
+    s+=`<rect class="bar" data-y="${y}" x="${cx+3}" y="${STATIC?Y(d.out):H-pb}" width="${bw}" height="${STATIC?h2:0}" rx="6" fill="#f43f5e">${A("height",h2,.15+i*.1)}${A("y",Y(d.out),.15+i*.1)}</rect>`;
+    s+=`<text x="${cx}" y="${H-12}" font-size="12" font-weight="700" fill="#64748b" text-anchor="middle">${y}</text>`;
+    s+=`<rect data-y="${y}" class="hit" x="${pl+sx*i}" y="${pt}" width="${sx}" height="${H-pt-pb}" fill="transparent"/>`;
+    pts.push([cx, Y(d.saldo), d.saldo]);
+  });
+  s+=`<polyline points="${pts.map(p=>p.slice(0,2).join(",")).join(" ")}" fill="none" stroke="#0b1b33" stroke-width="2.5" stroke-linejoin="round" ${STATIC?">":'stroke-dasharray="1000" stroke-dashoffset="1000"><animate attributeName="stroke-dashoffset" to="0" dur="1.4s" begin=".5s" fill="freeze"/>'}</polyline>`;
+  pts.forEach(p=>{ s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#0b1b33" stroke-width="2.5"/>`; s+=`<text x="${p[0]}" y="${p[1]-11}" font-size="11" font-weight="800" fill="#0b1b33" text-anchor="middle">${money(p[2])}</text>`; });
+  svg.innerHTML=s;
+
+  const tip=$("tip");
+  svg.querySelectorAll(".hit").forEach(r=>{
+    const y=+r.dataset.y, d=years[y];
+    const show=e=>{ const p=e.touches?e.touches[0]:e;
+      tip.innerHTML=`<b>${y}</b><br>Entró ${money(d.in)}<br>Salió ${money(d.out)}<br>Saldo ${money(d.saldo)}`;
+      tip.style.left=Math.min(innerWidth-150,p.clientX+12)+"px"; tip.style.top=(p.clientY-80)+"px"; tip.classList.add("on"); };
+    r.addEventListener("mousemove",show); r.addEventListener("touchstart",show,{passive:true});
+    r.addEventListener("mouseleave",()=>tip.classList.remove("on"));
+  });
+  document.addEventListener("touchstart",e=>{ if(!e.target.classList.contains("hit")) tip.classList.remove("on"); },{passive:true});
+}
+
+function drawCats(data, ys){
+  const box=$("catYears"); box.innerHTML="";
+  const opts=[...ys.slice(-3).reverse(),"Todo"];
+  const show=y=>{
+    [...box.children].forEach(b=>b.classList.toggle("on",b.dataset.y==String(y)));
+    const tot={};
+    data.filter(r=>r[2]==="Egreso" && (y==="Todo"||r[1]==y)).forEach(r=>{ const k=category(r[3]); tot[k]=(tot[k]||0)+r[4]; });
+    const sum=Object.values(tot).reduce((a,b)=>a+b,0);
+    const list=Object.entries(tot).sort((a,b)=>b[1]-a[1]);
+    $("catHint").textContent = `${money(sum)} en ${y==="Todo"?"total desde 2023":y}`;
+    $("stack").innerHTML = list.map(([k,v])=>`<div style="width:0;background:${CATS[k].c}" data-w="${v/sum*100}"></div>`).join("");
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$("stack").querySelectorAll("div").forEach(d=>d.style.width=d.dataset.w+"%")));
+    $("cats").innerHTML = list.map(([k,v])=>`<div class="cat"><div class="ico" style="background:${CATS[k].bg}">${CATS[k].i}</div><div><div class="n">${k}</div><div class="p">${Math.round(v/sum*100)}% del gasto</div></div><div class="m num">${money(v)}</div></div>`).join("");
+  };
+  opts.forEach(y=>{ const b=document.createElement("button"); b.textContent=y; b.dataset.y=y; b.onclick=()=>show(y); box.appendChild(b); });
+  show(opts[0]);
+}
+
+function drawMoves(data){
+  const all=data.map((r,i)=>({f:r[0],y:r[1],t:r[2],c:r[3],m:r[4],i})).reverse();
+  let filt="all", q="", limit=8;
+  const fmtDate=(f,y)=>{ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(f); return m ? `${+m[3]} ${MESES[+m[2]-1]} ${m[1]}` : String(y); };
+  const paint=()=>{
+    const list=all.filter(r=>(filt==="all"||r.t===filt) && (!q||r.c.toLowerCase().includes(q)));
+    $("moves").innerHTML = list.slice(0,limit).map(r=>{
+      const cls = r.t==="Egreso"?"out":r.t==="Ingreso"?"in":"s";
+      const ico = r.t==="Egreso"?"↑":r.t==="Ingreso"?"↓":"★";
+      const cat = r.t==="Egreso" ? " · "+category(r.c) : "";
+      return `<li class="move"><div class="badge ${cls}">${ico}</div><div><div class="t">${r.c}</div><div class="d">${fmtDate(r.f,r.y)}${cat}</div></div><div class="a num ${cls}">${r.t==="Egreso"?"−":"+"}${money(r.m)}</div></li>`;
+    }).join("") || `<li class="move"><div></div><div class="d">Sin resultados</div><div></div></li>`;
+    $("more").style.display = list.length>limit ? "block":"none";
+    $("more").textContent = `Ver más (${list.length-limit})`;
+  };
+  $("filters").onclick=e=>{ const b=e.target.closest(".pill"); if(!b) return;
+    filt=b.dataset.f; limit=8; [...$("filters").children].forEach(x=>x.classList.toggle("on",x===b)); paint(); };
+  $("q").oninput=e=>{ q=e.target.value.trim().toLowerCase(); limit=8; paint(); };
+  $("more").onclick=()=>{ limit+=15; paint(); };
+  paint();
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+load().then(render);
 </script>
 </body>
 </html>
