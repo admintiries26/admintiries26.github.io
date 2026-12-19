@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Privada Tiries · Cuentas claras</title>
+<title>Privada Tiries</title>
 <meta name="description" content="Cuentas transparentes de la Privada Tiries, Real de Toledo, Pachuca.">
 <meta name="theme-color" content="#0b1b33">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -140,6 +140,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 40p
   .ring{width:112px;height:112px;position:absolute;right:0;top:-6px}
   .ring svg{width:112px;height:112px}
   .ring b{font-size:24px}
+  .sub{max-width:62%}
   .ring small{font-size:9.5px}
   .fees{grid-template-columns:1fr 1fr}
   .fees .fee.a{grid-column:span 2}
@@ -147,11 +148,112 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 40p
 .static .reveal{opacity:1;transform:none}
 .static *{transition:none!important;animation:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;gap:4px;background:rgba(11,27,51,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:6px;border-radius:999px;box-shadow:0 14px 40px -12px rgba(11,27,51,.6)}
+.nav a{white-space:nowrap;display:flex;align-items:center;gap:7px;color:rgba(255,255,255,.7);text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px}
+.nav a.on{background:#fff;color:var(--navy)}
+.nav svg{width:18px;height:18px}
+body{padding-bottom:84px}
+[hidden]{display:none!important}
+
+/* ---------- PAGE SHELL (Mi casa / Admin) ---------- */
+.page{max-width:720px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px 30px}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.pagehead h1{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.pagehead p{color:var(--muted);font-size:14px;margin-top:2px}
+.ghost{border:1px solid var(--line);background:#fff;font:inherit;font-weight:700;font-size:13px;color:var(--muted);padding:8px 13px;border-radius:999px;cursor:pointer}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.input,select.input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.input:focus{border-color:var(--blue);background:#fff}
+.input.code{letter-spacing:.3em;text-transform:uppercase;font-weight:800;text-align:center;font-size:22px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;background:var(--navy);color:#fff}
+.btn.green{background:#059669}
+.btn.light{background:var(--bg);color:var(--ink)}
+.btn:disabled{opacity:.55}
+.err{color:#be123c;font-size:14px;font-weight:600;margin-top:10px;min-height:1em}
+.muted{color:var(--muted);font-size:13px}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* status hero card */
+.status{border-radius:24px;padding:22px;color:#fff;position:relative;overflow:hidden;margin-bottom:16px}
+.status.ok{background:linear-gradient(135deg,#047857,#10b981)}
+.status.due{background:linear-gradient(135deg,#9a3412,#f59e0b)}
+.status .k{font-size:13px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.06em}
+.status .big{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px}
+.status .s{opacity:.9;font-size:14px}
+.status .emoji{position:absolute;right:18px;top:16px;font-size:44px;opacity:.9}
+.years{display:grid;gap:10px}
+.yr{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center}
+.yr .track{height:10px;background:var(--bg);border-radius:999px;overflow:hidden}
+.yr .fill{height:100%;background:var(--in);border-radius:999px}
+.yr b{font-size:14px}
+.yr small{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+
+/* votes */
+.vote{border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.vote h3{font-size:16px;font-weight:800;margin-bottom:4px;line-height:1.3}
+.vote .tag2{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;margin-bottom:8px}
+.tag2.open{background:var(--in-soft);color:#047857}
+.tag2.closed{background:var(--bg);color:var(--muted)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{position:relative;overflow:hidden;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;font-size:15px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;color:var(--ink)}
+.opt .bg{position:absolute;inset:0;background:#e0e7ff;transform-origin:left;z-index:0;transition:transform .6s}
+.opt span{position:relative;z-index:1}
+.opt.mine{border-color:var(--navy)}
+.opt.mine::after{content:"Tu voto";position:relative;z-index:1;font-size:11px;background:var(--navy);color:#fff;padding:2px 7px;border-radius:999px;margin-left:8px;align-self:center}
+
+/* houses grid (public) */
+.houses{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.house{border-radius:14px;padding:10px 6px;text-align:center;font-weight:800;font-size:15px}
+.house small{display:block;font-size:10px;font-weight:700;margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+.house.ok{background:var(--in-soft);color:#065f46}
+.house.due{background:var(--amber-soft);color:#92400e}
+.hl{display:flex;gap:14px;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.junta{display:flex;gap:14px;align-items:center}
+.junta .cal{width:52px;height:52px;flex:none;border-radius:16px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:24px}
+
+/* admin */
+.tabs2{display:flex;gap:6px;background:#fff;padding:5px;border-radius:999px;margin-bottom:16px;box-shadow:0 10px 30px -22px rgba(15,23,42,.3)}
+.tabs2 button{flex:1;border:0;background:transparent;font:inherit;font-weight:800;font-size:14px;color:var(--muted);padding:10px;border-radius:999px;cursor:pointer}
+.tabs2 button.on{background:var(--navy);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}
+.chips button:active{background:var(--bg)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:16px;padding:4px;margin-bottom:14px}
+.seg2 button{border:0;background:transparent;font:inherit;font-weight:800;padding:11px;border-radius:12px;color:var(--muted);cursor:pointer}
+.seg2 button.on.in{background:#fff;color:#047857;box-shadow:0 2px 8px -2px rgba(15,23,42,.2)}
+.seg2 button.on.out{background:#fff;color:#be123c;box-shadow:0 2px 8px -2px rgba(15,23,42,.2)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#fff;border-radius:16px;padding:14px;box-shadow:0 10px 30px -22px rgba(15,23,42,.3)}
+.stat b{display:block;font-size:20px;font-weight:800}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.hrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.hrow:last-child{border-bottom:0}
+.hnum{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800}
+.hnum.ok{background:var(--in-soft);color:#065f46}
+.hnum.due{background:var(--amber-soft);color:#92400e}
+.hrow .t{font-weight:700;font-size:14px;line-height:1.3}
+.hrow .d{font-size:12px;color:var(--muted);margin-top:2px}
+.acts{display:flex;gap:6px}
+.ib{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;font:inherit;font-size:12px;font-weight:800;color:var(--ink);cursor:pointer;white-space:nowrap}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(11,27,51,.55);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet canvas{width:100%;height:auto;border-radius:18px;box-shadow:0 14px 40px -18px rgba(15,23,42,.5);margin:6px 0 14px}
+.sheet .btns{display:grid;gap:10px}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:12px 16px;border-radius:14px;z-index:60;box-shadow:0 14px 40px -12px rgba(11,27,51,.6)}
+@media (max-width:420px){ .nav a{padding:10px 13px;font-size:13px} .stats b{font-size:17px} }
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="hero">
   <div class="wrap">
     <div class="top">
       <div class="brand"><img class="logo" src="icons/icon-192.png" alt=""><div>Privada Tiries<small>Real de Toledo · Pachuca</small></div></div>
@@ -161,7 +263,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 40p
       <div>
         <div class="eyebrow">Saldo en caja</div>
         <div class="saldo num"><span style="margin:0 2px 0 0;opacity:.6">$</span><span id="saldo" style="font-size:1em;opacity:1;margin:0">0</span></div>
-        <div class="sub" id="subtxt">Cuentas claras para todos los vecinos</div>
+        <div class="sub" id="subtxt">Las cuentas de la privada, a la vista de todos</div>
       </div>
       <div class="ring" id="ring">
         <svg width="132" height="132" viewBox="0 0 132 132">
@@ -175,7 +277,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 40p
   </div>
 </header>
 
-<main>
+<main id="mainInicio">
   <section class="kpis reveal">
     <div class="kpi"><div class="l"><i class="chip" style="background:var(--in)"></i>Entró desde 2023</div><div class="v num" id="kIn">–</div></div>
     <div class="kpi"><div class="l"><i class="chip" style="background:var(--out)"></i>Salió desde 2023</div><div class="v num" id="kOut">–</div></div>
@@ -185,6 +287,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 40p
   <section class="alert reveal" id="alert" hidden>
     <div class="ic">!</div>
     <div><span class="at" id="alertT"></span><p id="alertP"></p></div>
+  </section>
+
+  <section class="card reveal" id="cJunta" hidden>
+    <div class="junta"><div class="cal">📅</div><div><div class="hint" style="margin:0">Próxima junta</div><h2 id="pjText">Por definir</h2></div></div>
+    <div id="pjVotes" style="margin-top:14px"></div>
+  </section>
+
+  <section class="card reveal" id="cCasas" hidden>
+    <div class="head"><div><h2>Estado por casa</h2><div class="hint" id="pcHint"></div></div></div>
+    <div class="hl"><span>🟩 Al corriente</span><span>🟨 Pendiente</span></div>
+    <div class="houses" id="pcGrid"></div>
   </section>
 
   <section class="card reveal">
@@ -231,11 +344,121 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 40p
   </section>
 </main>
 
-<footer>
+<footer id="footer">
   Privada Tiries · Administración<br>
-  <span id="foot"></span>
+  <span id="foot"></span><br><a href="#admin" style="color:var(--muted);font-weight:700">Administración</a>
 </footer>
 <div class="tip" id="tip"></div>
+
+<!-- ============ MI CASA ============ -->
+<div id="view-micasa" class="page" hidden>
+  <div class="pagehead">
+    <div><h1>Mi casa</h1><p id="mcSub">Consulta tus pagos y vota en los acuerdos</p></div>
+    <button class="ghost" id="mcOut" hidden>Salir</button>
+  </div>
+
+  <section class="card" id="mcLogin">
+    <h2>Entra con tu código</h2>
+    <p class="hint" style="margin-bottom:16px">La administración te manda un código de 6 letras por WhatsApp.</p>
+    <label class="field"><span>Número de casa</span><select class="input" id="mcCasa"></select></label>
+    <label class="field"><span>Código</span><input class="input code" id="mcCode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="••••••"></label>
+    <button class="btn" id="mcGo">Entrar</button>
+    <div class="err" id="mcErr"></div>
+  </section>
+
+  <div id="mcPanel" hidden>
+    <div class="status" id="mcStatus"></div>
+    <section class="card">
+      <div class="head"><div><h2>Mis cuotas</h2><div class="hint" id="mcCuotaHint"></div></div></div>
+      <div class="years" id="mcYears"></div>
+      <button class="btn green" id="mcPay" style="margin-top:16px">Avisar a la administración</button>
+    </section>
+    <section class="card">
+      <div class="head"><div><h2>Votaciones</h2><div class="hint">Un voto por casa. Puedes cambiarlo mientras esté abierta.</div></div></div>
+      <div id="mcVotes"></div>
+    </section>
+    <section class="card">
+      <div class="head"><div><h2>Mis pagos</h2><div class="hint">Todo lo que la administración tiene registrado de tu casa</div></div></div>
+      <ul class="moves" id="mcPagos"></ul>
+    </section>
+  </div>
+</div>
+
+<!-- ============ ADMIN ============ -->
+<div id="view-admin" class="page" hidden>
+  <div class="pagehead">
+    <div><h1>Administración</h1><p id="adSub">Solo para el administrador</p></div>
+    <button class="ghost" id="adOut" hidden>Salir</button>
+  </div>
+
+  <section class="card" id="adLogin">
+    <h2>PIN de administrador</h2>
+    <p class="hint" style="margin-bottom:16px">Está en la pestaña Config del Sheet.</p>
+    <label class="field"><input class="input code" id="adPin" type="password" inputmode="numeric" maxlength="12" placeholder="••••••"></label>
+    <button class="btn" id="adGo">Entrar</button>
+    <div class="err" id="adErr"></div>
+  </section>
+
+  <div id="adPanel" hidden>
+    <div class="tabs2" id="adTabs">
+      <button class="on" data-t="reg">Registrar</button>
+      <button data-t="casas">Casas</button>
+      <button data-t="votos">Votaciones</button>
+    </div>
+
+    <!-- Registrar -->
+    <section class="card" data-p="reg">
+      <div class="seg2" id="rgTipo">
+        <button class="on in" data-v="Ingreso">↓ Entra dinero</button>
+        <button class="out" data-v="Egreso">↑ Sale dinero</button>
+      </div>
+      <label class="field" id="rgCasaF"><span>Casa</span><select class="input" id="rgCasa"></select></label>
+      <div class="chips" id="rgChips"></div>
+      <label class="field"><span>Concepto</span><input class="input" id="rgCon" placeholder="Ej. Cuota anual 2026"></label>
+      <div class="row2">
+        <label class="field"><span>Monto</span><input class="input" id="rgMonto" type="number" inputmode="decimal" placeholder="$0"></label>
+        <label class="field"><span>Fecha</span><input class="input" id="rgFecha" type="date"></label>
+      </div>
+      <label class="field" id="rgCubreF"><span>¿Qué año cubre?</span><select class="input" id="rgCubre"></select></label>
+      <button class="btn" id="rgGo">Guardar</button>
+      <div class="err" id="rgErr"></div>
+    </section>
+
+    <!-- Casas -->
+    <div data-p="casas" hidden>
+      <div class="stats">
+        <div class="stat"><b class="num" id="stOk">–</b><span>Al corriente</span></div>
+        <div class="stat"><b class="num" id="stDue">–</b><span>Pendientes</span></div>
+        <div class="stat"><b class="num" id="stDebt">–</b><span>Por cobrar</span></div>
+      </div>
+      <section class="card">
+        <div class="head"><div><h2>Casas</h2><div class="hint" id="csHint"></div></div></div>
+        <div id="csList"></div>
+      </section>
+    </div>
+
+    <!-- Votaciones -->
+    <div data-p="votos" hidden>
+      <section class="card">
+        <h2 style="margin-bottom:12px">Nueva votación</h2>
+        <label class="field"><span>Pregunta</span><input class="input" id="vtQ" placeholder="Ej. ¿Asistirás a la junta del sábado?"></label>
+        <label class="field"><span>Opciones, una por renglón</span><textarea class="input" id="vtO" rows="3" placeholder="Sí&#10;No"></textarea></label>
+        <button class="btn" id="vtGo">Publicar votación</button>
+        <div class="err" id="vtErr"></div>
+      </section>
+      <section class="card"><h2 style="margin-bottom:12px">Votaciones</h2><div id="vtList"></div></section>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#inicio" data-v="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
+  <a href="#micasa" data-v="micasa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Mi casa</a>
+</nav>
+
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet"></div></div>
+
 
 <script>
 const SHEET_ID = "1Ik43CwS-yrdiC1VdBsT4nbKIAZLWkRcx9YR0Jo92_0s";
@@ -427,6 +650,292 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.ta
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
 load().then(render);
+
+/* ================= APP (Mi casa · Admin · estado público) ================= */
+const API_URL = "";
+const HAS_API = /^https:\/\/script\.google/.test(API_URL);
+const CASAS = Array.from({length:24},(_,i)=>String(101+i));
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const fmtD = f => { const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(f||""); return m?`${+m[3]} ${MESES[+m[2]-1]} ${m[1]}`:""; };
+
+function toast(msg){ const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2600); }
+async function api(body){
+  if(!HAS_API) throw new Error("La app todavía no está conectada al servidor.");
+  const r = await fetch(API_URL,{method:"POST",body:JSON.stringify(body)});
+  const j = await r.json();
+  if(!j.ok) throw new Error(j.error||"Algo salió mal");
+  return j;
+}
+function busy(btn,on,label){ btn.disabled=on; btn.innerHTML = on?'<span class="spin"></span>':label; }
+
+/* ---------- routing ---------- */
+const VIEWS = {inicio:["hero","mainInicio","footer"], micasa:["view-micasa"], admin:["view-admin"]};
+function route(){
+  const v = (location.hash.replace("#","")||"inicio");
+  const view = VIEWS[v] ? v : "inicio";
+  ["hero","mainInicio","footer","view-micasa","view-admin"].forEach(id=>{ const el=document.getElementById(id); if(el) el.hidden = !VIEWS[view].includes(id); });
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===view));
+  window.scrollTo(0,0);
+  if(view==="micasa") initMiCasa();
+  if(view==="admin") initAdmin();
+}
+addEventListener("hashchange",route);
+
+/* ---------- público: junta, votaciones y estado por casa ---------- */
+async function loadPublic(){
+  if(!HAS_API) return;
+  try{
+    const j = await (await fetch(API_URL+"?action=info")).json();
+    if(!j.ok) return;
+    if(j.junta || (j.votaciones||[]).length){
+      $("cJunta").hidden=false;
+      $("pjText").textContent = j.junta || "Por definir";
+      $("pjVotes").innerHTML = (j.votaciones||[]).slice(0,3).map(v=>voteHTML(v,false)).join("");
+    }
+    if(j.mostrar && j.casas){
+      $("cCasas").hidden=false;
+      const ok=j.casas.filter(c=>c.estado==="al corriente").length;
+      $("pcHint").textContent = `${ok} de ${j.casas.length} casas al corriente`;
+      $("pcGrid").innerHTML = j.casas.map(c=>`<div class="house ${c.estado==="al corriente"?"ok":"due"}">${esc(c.casa)}<small>${c.estado==="al corriente"?"✓ al día":"pendiente"}</small></div>`).join("");
+    }
+    if(j.contacto) window.CONTACTO=j.contacto;
+  }catch(e){}
+}
+
+function voteHTML(v, canVote){
+  const max = Math.max(1,...Object.values(v.conteo));
+  const total = v.total||0;
+  const opts = v.opciones.map(o=>{
+    const n=v.conteo[o]||0, pct = total? n/total : 0;
+    const mine = v.miVoto===o ? " mine":"";
+    const showRes = !canVote || !v.abierta || v.miVoto;
+    return `<button class="opt${mine}" ${canVote&&v.abierta?`data-vote="${esc(v.id)}" data-opt="${esc(o)}"`:"disabled"}>
+      <i class="bg" style="transform:scaleX(${showRes?pct:0})"></i><span>${esc(o)}</span><span>${showRes?`${n}`:""}</span></button>`;
+  }).join("");
+  return `<div class="vote"><span class="tag2 ${v.abierta?"open":"closed"}">${v.abierta?"Abierta":"Cerrada"}</span><h3>${esc(v.pregunta)}</h3><div class="muted">${total} ${total===1?"casa ha votado":"casas han votado"}</div><div class="opts">${opts}</div></div>`;
+}
+
+/* ---------- MI CASA ---------- */
+let mcInit=false;
+function initMiCasa(){
+  if(!mcInit){
+    mcInit=true;
+    $("mcCasa").innerHTML = '<option value="">Elige tu casa</option>'+CASAS.map(c=>`<option>${c}</option>`).join("");
+    $("mcGo").onclick = ()=>mcLogin($("mcCasa").value,$("mcCode").value.trim().toUpperCase(),true);
+    $("mcCode").addEventListener("keydown",e=>{ if(e.key==="Enter") $("mcGo").click(); });
+    $("mcOut").onclick = ()=>{ store.del("tiries_vecino"); $("mcPanel").hidden=true; $("mcLogin").hidden=false; $("mcOut").hidden=true; $("mcSub").textContent="Consulta tus pagos y vota en los acuerdos"; };
+    const p = new URLSearchParams(location.search);
+    if(p.get("casa")) $("mcCasa").value=p.get("casa");
+    if(p.get("codigo")) $("mcCode").value=p.get("codigo");
+  }
+  const s = store.get("tiries_vecino");
+  if(s && $("mcPanel").hidden) mcLogin(s.casa,s.codigo,false);
+}
+async function mcLogin(casa,codigo,manual){
+  $("mcErr").textContent="";
+  if(!casa||codigo.length<6){ $("mcErr").textContent="Elige tu casa y escribe tu código de 6 letras."; return; }
+  busy($("mcGo"),true);
+  try{
+    const j = await api({action:"vecino",casa,codigo});
+    store.set("tiries_vecino",{casa,codigo});
+    renderMiCasa(j,{casa,codigo});
+  }catch(e){ $("mcErr").textContent=e.message; if(!manual) store.del("tiries_vecino"); }
+  busy($("mcGo"),false,"Entrar");
+}
+function renderMiCasa(j,cred){
+  $("mcLogin").hidden=true; $("mcPanel").hidden=false; $("mcOut").hidden=false;
+  $("mcSub").textContent = `Casa ${j.casa}${j.nombre?" · Hola, "+j.nombre.split(" ")[0]:""}`;
+  const ok = j.estado==="al corriente";
+  $("mcStatus").className = "status "+(ok?"ok":"due");
+  $("mcStatus").innerHTML = ok
+    ? `<div class="emoji">🎉</div><div class="k">Tu casa</div><div class="big">Al corriente</div><div class="s">Gracias por mantener la privada en orden.</div>`
+    : `<div class="emoji">⏳</div><div class="k">Saldo pendiente</div><div class="big num">${money(j.adeudo)}</div><div class="s">Puedes pagar ${money(j.cuotas.anual)} al año o ${money(j.cuotas.mensual)} al mes.</div>`;
+  $("mcCuotaHint").textContent = `Cuota de ${money(j.cuotas.anual)} al año o ${money(j.cuotas.mensual)} al mes`;
+  $("mcYears").innerHTML = j.detalle.map(d=>`<div class="yr"><b>${d.anio}</b><div class="track"><div class="fill" style="width:${d.cuota?Math.min(100,d.pagado/d.cuota*100):100}%"></div></div><small>${d.falta?`Faltan ${money(d.falta)}`:"✓ Pagado"}</small></div>`).join("");
+  $("mcPay").onclick = ()=>{
+    const tel = j.contacto||window.CONTACTO;
+    const msg = `Hola, soy de la casa ${j.casa} de la Privada Tiries. Quiero pagar mi cuota.`;
+    if(tel) location.href=`https://wa.me/52${tel}?text=${encodeURIComponent(msg)}`; else toast("La administración aún no ha puesto su WhatsApp.");
+  };
+  const paintVotes = vs => {
+    $("mcVotes").innerHTML = vs.length ? vs.map(v=>voteHTML(v,true)).join("") : `<p class="muted">No hay votaciones por ahora.</p>`;
+    $("mcVotes").querySelectorAll("[data-vote]").forEach(b=>b.onclick=async()=>{
+      b.disabled=true;
+      try{ const r=await api({action:"votar",...cred,id:b.dataset.vote,opcion:b.dataset.opt}); paintVotes(r.votaciones); toast("¡Voto registrado!"); }
+      catch(e){ toast(e.message); b.disabled=false; }
+    });
+  };
+  paintVotes(j.votaciones||[]);
+  $("mcPagos").innerHTML = j.pagos.length ? j.pagos.map(p=>`<li class="move"><div class="badge in">↓</div><div><div class="t">${esc(p.concepto)}</div><div class="d">${fmtD(p.fecha)||p.anio}</div></div><div class="a num in">+${money(p.monto)}</div></li>`).join("") : `<li class="move"><div></div><div class="d">Aún no hay pagos registrados.</div><div></div></li>`;
+}
+
+/* ---------- ADMIN ---------- */
+let adInit=false, AD=null;
+function initAdmin(){
+  if(!adInit){
+    adInit=true;
+    $("adGo").onclick = ()=>adLogin($("adPin").value.trim(),true);
+    $("adPin").addEventListener("keydown",e=>{ if(e.key==="Enter") $("adGo").click(); });
+    $("adOut").onclick = ()=>{ store.del("tiries_pin"); AD=null; $("adPanel").hidden=true; $("adLogin").hidden=false; $("adOut").hidden=true; };
+    $("adTabs").onclick = e=>{ const b=e.target.closest("button"); if(!b) return;
+      [...$("adTabs").children].forEach(x=>x.classList.toggle("on",x===b));
+      document.querySelectorAll("#adPanel [data-p]").forEach(p=>p.hidden = p.dataset.p!==b.dataset.t); };
+    setupRegistrar(); setupVotos();
+  }
+  const pin = store.get("tiries_pin");
+  if(pin && !AD) adLogin(pin,false);
+}
+async function adLogin(pin,manual){
+  $("adErr").textContent="";
+  if(!pin){ $("adErr").textContent="Escribe el PIN."; return; }
+  busy($("adGo"),true);
+  try{
+    AD = await api({action:"admin",pin}); AD.pin=pin; store.set("tiries_pin",pin);
+    $("adLogin").hidden=true; $("adPanel").hidden=false; $("adOut").hidden=false;
+    renderAdmin();
+  }catch(e){ $("adErr").textContent=e.message; if(!manual) store.del("tiries_pin"); }
+  busy($("adGo"),false,"Entrar");
+}
+async function refreshAdmin(){ try{ const pin=AD.pin; AD=await api({action:"admin",pin}); AD.pin=pin; renderAdmin(); }catch(e){} }
+function renderAdmin(){
+  $("adSub").textContent = `Saldo en caja: ${money(AD.saldo)}`;
+  const opts = AD.casas.map(c=>`<option value="${esc(c.casa)}">${esc(c.casa)}${c.nombre?" · "+esc(c.nombre.split(/[;,]/)[0]):""}</option>`).join("");
+  const keep=$("rgCasa").value; $("rgCasa").innerHTML=opts; if(keep) $("rgCasa").value=keep;
+  const y=new Date().getFullYear(); const keepY=$("rgCubre").value;
+  $("rgCubre").innerHTML = [y+1,y,y-1,y-2,y-3].map(v=>`<option ${v===y?"selected":""}>${v}</option>`).join("");
+  if(keepY) $("rgCubre").value=keepY;
+  // casas
+  const ok=AD.casas.filter(c=>c.estado==="al corriente").length;
+  $("stOk").textContent=ok; $("stDue").textContent=AD.casas.length-ok;
+  $("stDebt").textContent=money(AD.casas.reduce((s,c)=>s+c.adeudo,0));
+  $("csHint").textContent=`Se cobra desde ${AD.config.desde} · ${money(AD.config.anual)} al año o ${money(AD.config.mensual)} al mes`;
+  const link = location.origin+location.pathname;
+  $("csList").innerHTML = AD.casas.map(c=>{
+    const okc=c.estado==="al corriente";
+    const tel=(c.telefono||"").split("/")[0].replace(/\D/g,"");
+    return `<div class="hrow"><div class="hnum ${okc?"ok":"due"}">${esc(c.casa)}</div>
+      <div><div class="t">${esc(c.nombre||"Sin nombre")}</div><div class="d">${okc?"✓ Al corriente":"Debe "+money(c.adeudo)}${c.codigo?" · Código "+esc(c.codigo):""}</div></div>
+      <div class="acts">${tel?`<button class="ib" data-wa="code" data-c="${esc(c.casa)}">Código</button>${okc?"":`<button class="ib" data-wa="rem" data-c="${esc(c.casa)}">Recordar</button>`}`:`<span class="muted">Sin tel.</span>`}</div></div>`;
+  }).join("");
+  $("csList").querySelectorAll("[data-wa]").forEach(b=>b.onclick=()=>{
+    const c=AD.casas.find(x=>x.casa===b.dataset.c); const tel=c.telefono.split("/")[0].replace(/\D/g,"");
+    const nom=(c.nombre||"").split(/[;,]/)[0].split(" ")[0];
+    const msg = b.dataset.wa==="code"
+      ? `Hola${nom?" "+nom:""}, soy Josh de la administración de la Privada Tiries. Ya puedes ver las cuentas de la privada y los pagos de tu casa aquí:\n${link}?casa=${c.casa}&codigo=${c.codigo}#micasa\n\nTu casa: ${c.casa}\nTu código: ${c.codigo}`
+      : `Hola${nom?" "+nom:""}, te escribe la administración de la Privada Tiries. Te recordamos que la casa ${c.casa} tiene un saldo pendiente de ${money(c.adeudo)}. Puedes pagar ${money(AD.config.anual)} al año o ${money(AD.config.mensual)} al mes. Consulta tus pagos aquí: ${link}#micasa`;
+    location.href=`https://wa.me/52${tel}?text=${encodeURIComponent(msg)}`;
+  });
+  paintAdminVotes();
+}
+
+/* registrar */
+let RG_TIPO="Ingreso";
+const CH_IN=[["Cuota anual","Cuota anual",()=>AD.config.anual],["Cuota mensual","Cuota mensual",()=>AD.config.mensual],["Control","Control del portón",()=>AD.config.control],["Aportación","Aportación extra",()=>""]];
+const CH_OUT=[["Luz","Luz",()=>""],["Limpieza","Limpieza privada y contenedores",()=>""],["Reparación","Reparación ",()=>""],["Material","Material ",()=>""]];
+function setupRegistrar(){
+  $("rgFecha").value=today();
+  const paintChips=()=>{
+    const list = RG_TIPO==="Ingreso"?CH_IN:CH_OUT;
+    $("rgChips").innerHTML=list.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join("");
+    $("rgChips").querySelectorAll("button").forEach(b=>b.onclick=()=>{ const c=list[+b.dataset.i];
+      let con=c[1]; if(RG_TIPO==="Ingreso" && /Cuota/.test(con)) con+=" "+$("rgCubre").value;
+      $("rgCon").value=con; const m=c[2](); if(m) $("rgMonto").value=m; $("rgCon").focus(); });
+  };
+  $("rgTipo").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; RG_TIPO=b.dataset.v;
+    [...$("rgTipo").children].forEach(x=>x.classList.toggle("on",x===b));
+    $("rgCasaF").hidden = $("rgCubreF").hidden = RG_TIPO!=="Ingreso"; paintChips(); };
+  paintChips();
+  $("rgGo").onclick=async()=>{
+    $("rgErr").textContent="";
+    const body={action:"registrar",pin:AD.pin,tipo:RG_TIPO,casa:$("rgCasa").value,concepto:$("rgCon").value.trim(),monto:Number($("rgMonto").value),fecha:$("rgFecha").value,cubre:$("rgCubre").value};
+    if(!body.concepto||!(body.monto>0)){ $("rgErr").textContent="Pon concepto y monto."; return; }
+    busy($("rgGo"),true);
+    try{
+      const r=await api(body);
+      $("rgCon").value=""; $("rgMonto").value="";
+      if(r.tipo==="Ingreso") showReceipt(r); else toast(`Gasto guardado · saldo ${money(r.saldo)}`);
+      refreshAdmin();
+    }catch(e){ $("rgErr").textContent=e.message; }
+    busy($("rgGo"),false,"Guardar");
+  };
+}
+
+/* recibo */
+async function drawReceipt(r){
+  try{ await document.fonts.ready; }catch(e){}
+  const W=1080,H=1350,c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  const F=(w,s)=>`${w} ${s}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  x.fillStyle="#f3f5f9"; x.fillRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,W,420); g.addColorStop(0,"#13294b"); g.addColorStop(1,"#0b1b33");
+  x.fillStyle=g; x.fillRect(0,0,W,470);
+  const rg=x.createRadialGradient(W*.9,0,0,W*.9,0,520); rg.addColorStop(0,"rgba(29,78,216,.7)"); rg.addColorStop(1,"rgba(29,78,216,0)"); x.fillStyle=rg; x.fillRect(0,0,W,470);
+  const rg2=x.createRadialGradient(0,470,0,0,470,420); rg2.addColorStop(0,"rgba(5,150,105,.55)"); rg2.addColorStop(1,"rgba(5,150,105,0)"); x.fillStyle=rg2; x.fillRect(0,0,W,470);
+  await new Promise(res=>{ const im=new Image(); im.onload=()=>{ x.save(); x.beginPath(); x.roundRect(80,80,110,110,30); x.clip(); x.drawImage(im,80,80,110,110); x.restore(); res(); }; im.onerror=res; im.src="icons/icon-192.png"; });
+  x.fillStyle="#fff"; x.font=F(800,44); x.fillText("Privada Tiries",220,128);
+  x.globalAlpha=.7; x.font=F(500,30); x.fillText("Real de Toledo · Pachuca",220,172); x.globalAlpha=1;
+  x.font=F(700,30); x.globalAlpha=.75; x.fillText("RECIBO DE PAGO",80,300); x.globalAlpha=1;
+  x.font=F(800,120); x.fillText(money(r.monto),80,420);
+  x.textAlign="right"; x.font=F(700,30); x.globalAlpha=.75; x.fillText("Folio "+r.folio,W-80,300); x.globalAlpha=1; x.textAlign="left";
+  // card
+  x.fillStyle="#fff"; x.beginPath(); x.roundRect(60,520,W-120,620,40); x.fill();
+  const rows=[["Casa",r.casa+(r.nombre?" · "+r.nombre:"")],["Concepto",r.concepto],["Periodo",String(r.cubre)],["Fecha",fmtD(r.fecha)],["Recibió","Administración Privada Tiries"]];
+  rows.forEach((rw,i)=>{ const y=620+i*108;
+    x.fillStyle="#64748b"; x.font=F(700,28); x.fillText(rw[0].toUpperCase(),110,y);
+    x.fillStyle="#0f172a"; x.font=F(800,40); let t=rw[1]; while(x.measureText(t).width>W-240&&t.length>3) t=t.slice(0,-2); if(t!==rw[1]) t+="…"; x.fillText(t,110,y+50);
+    if(i<rows.length-1){ x.fillStyle="#e7ebf1"; x.fillRect(110,y+78,W-220,2); } });
+  // badge
+  x.fillStyle="#d1fae5"; x.beginPath(); x.roundRect(80,1190,300,70,35); x.fill();
+  x.fillStyle="#047857"; x.font=F(800,30); x.fillText("✓  Pago recibido",112,1236);
+  x.fillStyle="#64748b"; x.font=F(600,26); x.textAlign="right"; x.fillText("admintiries26.github.io",W-80,1236); x.textAlign="left";
+  return c;
+}
+async function showReceipt(r){
+  const c=await drawReceipt(r);
+  const blob=await new Promise(res=>c.toBlob(res,"image/png"));
+  const file=new File([blob],`Recibo ${r.folio} casa ${r.casa}.png`,{type:"image/png"});
+  $("sheet").innerHTML=`<div class="pagehead" style="margin-bottom:6px"><div><h1 style="font-size:20px">Pago guardado</h1><p>Saldo en caja: ${money(r.saldo)}</p></div><button class="ghost" id="rcX">Cerrar</button></div>`;
+  $("sheet").appendChild(c);
+  const btns=document.createElement("div"); btns.className="btns";
+  btns.innerHTML=`<button class="btn green" id="rcShare">Compartir recibo</button>${r.telefono?`<button class="btn light" id="rcWa">Mandar mensaje por WhatsApp</button>`:""}<button class="btn light" id="rcDl">Guardar imagen</button>`;
+  $("sheet").appendChild(btns); $("modal").hidden=false;
+  $("rcX").onclick=()=>$("modal").hidden=true;
+  $("rcShare").onclick=async()=>{
+    if(navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:"Recibo "+r.folio}); }catch(e){} }
+    else $("rcDl").click();
+  };
+  $("rcDl").onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=file.name; a.click(); };
+  if(r.telefono) $("rcWa").onclick=()=>{ const msg=`Hola${r.nombre?" "+r.nombre.split(" ")[0]:""}, recibimos tu pago de ${money(r.monto)} por "${r.concepto}" (casa ${r.casa}). Folio ${r.folio}. ¡Gracias! — Administración Privada Tiries`; location.href=`https://wa.me/52${r.telefono}?text=${encodeURIComponent(msg)}`; };
+}
+$("modal").onclick=e=>{ if(e.target.id==="modal") $("modal").hidden=true; };
+
+/* votaciones admin */
+function setupVotos(){
+  $("vtGo").onclick=async()=>{
+    $("vtErr").textContent="";
+    const q=$("vtQ").value.trim(), o=$("vtO").value.split("\n").map(s=>s.trim()).filter(Boolean);
+    if(!q||o.length<2){ $("vtErr").textContent="Escribe la pregunta y al menos 2 opciones."; return; }
+    busy($("vtGo"),true);
+    try{ const r=await api({action:"crearVotacion",pin:AD.pin,pregunta:q,opciones:o}); AD.votaciones=r.votaciones; $("vtQ").value=""; $("vtO").value=""; paintAdminVotes(); toast("Votación publicada"); }
+    catch(e){ $("vtErr").textContent=e.message; }
+    busy($("vtGo"),false,"Publicar votación");
+  };
+}
+function paintAdminVotes(){
+  const vs=AD.votaciones||[];
+  $("vtList").innerHTML = vs.length ? vs.map(v=>voteHTML(v,false).replace('</div></div>',`</div><button class="ib" style="margin-top:10px" data-tog="${esc(v.id)}" data-open="${v.abierta?0:1}">${v.abierta?"Cerrar votación":"Volver a abrir"}</button></div>`)).join("") : `<p class="muted">Aún no hay votaciones.</p>`;
+  $("vtList").querySelectorAll("[data-tog]").forEach(b=>b.onclick=async()=>{ b.disabled=true;
+    try{ const r=await api({action:"cerrarVotacion",pin:AD.pin,id:b.dataset.tog,abrir:b.dataset.open==="1"}); AD.votaciones=r.votaciones; paintAdminVotes(); }catch(e){ toast(e.message); b.disabled=false; } });
+}
+
+route();
+loadPublic();
+
 if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
 </script>
 </body>
