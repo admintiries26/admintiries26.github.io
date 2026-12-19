@@ -6,6 +6,13 @@
 <title>Privada Tiries · Cuentas claras</title>
 <meta name="description" content="Cuentas transparentes de la Privada Tiries, Real de Toledo, Pachuca.">
 <meta name="theme-color" content="#0b1b33">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tiries">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,7 +30,7 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);c
 .num{font-variant-numeric:tabular-nums}
 
 /* HERO */
-.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:22px 20px 110px}
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 20px 110px}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
 .hero::before{width:340px;height:340px;background:#1d4ed8;top:-120px;right:-80px;animation:float 12s ease-in-out infinite}
 .hero::after{width:280px;height:280px;background:#059669;bottom:-140px;left:-90px;animation:float 14s ease-in-out infinite reverse}
@@ -31,7 +38,7 @@ body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);c
 .wrap{max-width:980px;margin:0 auto;position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
-.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#60a5fa,#34d399);display:grid;place-items:center;color:var(--navy);font-weight:800}
+.logo{width:38px;height:38px;border-radius:11px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 .brand small{display:block;font-weight:500;opacity:.65;font-size:12px;letter-spacing:0}
 .live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px)}
 .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
@@ -147,7 +154,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 16px 40p
 <header class="hero">
   <div class="wrap">
     <div class="top">
-      <div class="brand"><div class="logo">T</div><div>Privada Tiries<small>Real de Toledo · Pachuca</small></div></div>
+      <div class="brand"><img class="logo" src="icons/icon-192.png" alt=""><div>Privada Tiries<small>Real de Toledo · Pachuca</small></div></div>
       <div class="live" id="live"><span class="dot"></span><span id="liveTxt">Cargando…</span></div>
     </div>
     <div class="hero-body">
@@ -420,6 +427,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.ta
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
 load().then(render);
+if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
 </script>
 </body>
 </html>
