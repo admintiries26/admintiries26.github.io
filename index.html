@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privada Tiries · Cuentas claras</title>
+<meta name="description" content="Cuentas transparentes de la Privada Tiries, Real de Toledo, Pachuca.">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1b2430; --muted:#5f6b7a; --line:#e3e7ec;
+    --brand:#1f4e79; --brand-soft:#e8eff6; --ok:#2e7d4f; --warn:#b4531a; --warn-soft:#fdf1e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{background:var(--brand);color:#fff;padding:28px 20px 56px}
+  header .wrap{max-width:760px;margin:0 auto}
+  header small{opacity:.8;letter-spacing:.04em;text-transform:uppercase;font-size:12px}
+  header h1{margin:4px 0 2px;font-size:28px}
+  header p{margin:0;opacity:.85;font-size:15px}
+  main{max-width:760px;margin:-36px auto 40px;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+  .saldo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+  .saldo .label{color:var(--muted);font-size:14px}
+  .saldo .big{font-size:40px;font-weight:700;letter-spacing:-.02em}
+  .saldo .date{color:var(--muted);font-size:13px}
+  h2{font-size:18px;margin:0 0 12px}
+  .note{color:var(--muted);font-size:13px;margin:10px 0 0}
+  .alert{background:var(--warn-soft);border-color:#f3d3bd}
+  .alert h2{color:var(--warn)}
+  .alert p{margin:0}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left;white-space:normal}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+  tr.total td{font-weight:700;border-top:2px solid var(--ink);border-bottom:none}
+  .bars{display:grid;gap:10px}
+  .bar{display:grid;grid-template-columns:52px 1fr 76px;align-items:center;gap:10px;font-size:14px}
+  .track{background:var(--brand-soft);border-radius:6px;height:22px;overflow:hidden}
+  .fill{background:var(--brand);height:100%;border-radius:6px}
+  .bar .v{text-align:right;font-variant-numeric:tabular-nums}
+  .tabs{display:flex;gap:6px;margin-bottom:12px}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+  .tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .cuotas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .cuota{background:var(--brand-soft);border-radius:10px;padding:14px}
+  .cuota b{display:block;font-size:22px}
+  .cuota span{color:var(--muted);font-size:13px}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 30px}
+  td,.big,.cuota b{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <small>Administración</small>
+    <h1>Privada Tiries</h1>
+    <p>Real de Toledo, Pachuca · Cuentas claras para todos los vecinos</p>
+  </div>
+</header>
+
+<main>
+  <section class="card saldo">
+    <div>
+      <div class="label">Saldo en caja</div>
+      <div class="big" id="saldo">$4,791</div>
+    </div>
+    <div class="date">Corte al 19 de diciembre de 2026</div>
+  </section>
+
+  <section class="card alert">
+    <h2>En 2025 y 2026 no entraron cuotas</h2>
+    <p>Desde 2025 la privada solo ha tenido gastos. Al ritmo de gasto de 2026 (unos $600 al mes), el saldo alcanza para cerca de <b>8 meses</b>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Resumen por año</h2>
+    <table>
+      <thead><tr><th>Año</th><th>Ingresos</th><th>Egresos</th><th>Saldo</th></tr></thead>
+      <tbody id="anual"></tbody>
+    </table>
+    <p class="note">Saldo inicial heredado de 2022: $5,729. Los ingresos de 2023 incluyen $9,000 de aportación extra para la reparación del portón.</p>
+  </section>
+
+  <section class="card">
+    <h2>Saldo al cierre de cada año</h2>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="card">
+    <h2>¿En qué se gastó?</h2>
+    <div class="tabs" id="tabs"></div>
+    <table>
+      <thead><tr><th>Concepto</th><th>Monto</th></tr></thead>
+      <tbody id="gastos"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Cuotas</h2>
+    <div class="cuotas">
+      <div class="cuota"><b>$1,000</b><span>al año</span></div>
+      <div class="cuota"><b>$100</b><span>al mes</span></div>
+      <div class="cuota"><b>$250</b><span>control del portón</span></div>
+    </div>
+    <p class="note">Para pagar o pedir un recibo, contacta a la administración.</p>
+  </section>
+</main>
+
+<footer>Privada Tiries · Administración · Actualizado el 19 de diciembre de 2026</footer>
+
+<script>
+const fmt = n => "$" + n.toLocaleString("en-US");
+
+const anual = [
+  {año:"2023", ing:30700, egr:28383, saldo:8046},
+  {año:"2024", ing:15250, egr:7087,  saldo:16209},
+  {año:"2025", ing:0,     egr:4190,  saldo:12019},
+  {año:"2026", ing:0,     egr:7228,  saldo:4791}
+];
+
+const gastos = {
+  "2026": [
+    ["Pintura de la entrada (mano de obra y material)", 2127],
+    ["Reparación de rejas", 2100],
+    ["Limpieza de privada y contenedores", 1900],
+    ["Mantenimiento de módulos", 550],
+    ["Luz", 414],
+    ["Herramienta y afilado", 137]
+  ],
+  "2025": [
+    ["Limpieza y artículos de limpieza", 2600],
+    ["Mantenimiento de reja", 1200],
+    ["Luz", 390]
+  ]
+};
+
+const tb = document.getElementById("anual");
+let ti = 0, te = 0;
+anual.forEach(r => {
+  ti += r.ing; te += r.egr;
+  tb.insertAdjacentHTML("beforeend",
+    `<tr><td>${r.año}</td><td>${fmt(r.ing)}</td><td>${fmt(r.egr)}</td><td>${fmt(r.saldo)}</td></tr>`);
+});
+tb.insertAdjacentHTML("beforeend",
+  `<tr class="total"><td>Total</td><td>${fmt(ti)}</td><td>${fmt(te)}</td><td></td></tr>`);
+
+const max = Math.max(...anual.map(r => r.saldo));
+document.getElementById("bars").innerHTML = anual.map(r =>
+  `<div class="bar"><span>${r.año}</span><div class="track"><div class="fill" style="width:${(r.saldo/max*100).toFixed(1)}%"></div></div><span class="v">${fmt(r.saldo)}</span></div>`
+).join("");
+
+const tabs = document.getElementById("tabs");
+const gb = document.getElementById("gastos");
+function show(y){
+  [...tabs.children].forEach(b => b.classList.toggle("on", b.dataset.y === y));
+  const rows = gastos[y];
+  const total = rows.reduce((s, r) => s + r[1], 0);
+  gb.innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${fmt(r[1])}</td></tr>`).join("") +
+    `<tr class="total"><td>Total ${y}</td><td>${fmt(total)}</td></tr>`;
+}
+Object.keys(gastos).forEach(y => {
+  const b = document.createElement("button");
+  b.textContent = y; b.dataset.y = y; b.onclick = () => show(y);
+  tabs.appendChild(b);
+});
+show("2026");
+</script>
+</body>
+</html>
